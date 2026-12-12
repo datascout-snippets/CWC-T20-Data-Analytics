@@ -1,31 +1,43 @@
-# T20 World Cup Player Analytics & Squad Selector
+# T20 World Cup Player Analytics and Squad Selector
 
-Interactive Power BI dashboard for analyzing player performance stats and building a custom "Final 11" squad, built for the Men's T20 World Cup.
+**Which players are best for each role, and what does the strongest Final 11 look like?**
 
-## Objective
-Go beyond a static stats table — let the user filter players by role, compare them on the metrics that matter for that role, and assemble a full playing XI with a live team-performance summary.
+A Power BI report built on web-scraped T20 World Cup player data, with an interactive squad selector.
+
+![Dashboard page 1](Analytics%20Dashboard/Dashboard%20pg1.jpg)
+
+![Dashboard page 2](Analytics%20Dashboard/Dashboard%20pg2.jpg)
+
+## What it does
+
+- **Player analytics:** batting and bowling performance by player and role.
+- **Role-based segmentation:** players grouped by role so like can be compared with like.
+- **Final 11 selector:** pick players and the team's batting average, strike rate and bowling average recalculate live using DAX.
+
+## Approach
+
+1. **Data collection:** scraped player data from the web with BrightData.
+2. **Data preparation:** cleaned and structured the data in Python (`Pre-processing/t20_data_preprocessing.ipynb`).
+3. **Modeling and measures:** built the data model in Power BI and documented the DAX measures in `DAX Measures and Calculations.xlsx`.
+4. **Dashboard:** designed the report pages and the squad selector.
 
 ## Tools
-Power BI (bookmarks/tabs for role switching, interactive selection table, custom measures for team aggregation)
 
-## What's in the dashboard
+Power BI (DAX), Python (Pandas), BrightData web scraping, Excel.
 
-**Player Analysis tab**
-- Players segmented into role-based categories: Power Hitters/Openers, Anchors, Finishers, All Rounders, Specialist Fast Bowlers
-- For Power Hitters: a ranked table (Runs, Balls Faced, Strike Rate, Batting Average, Boundary %) — e.g. Jos Buttler (225 runs, 144.23 SR, 45.00 avg) and Kusal Mendis (223 runs, 142.95 SR) lead the group
-- Supporting trend charts for batting average, balls faced, strike rate, and boundary % per player
-- A Strike Rate vs. Batting Average scatter plot, bubble-sized by boundary %, to spot players who are both consistent and explosive in one view (Rilee Rossouw and Quinton de Kock stand out on strike rate; Alex Hales and Jos Buttler on batting average)
+## Repository structure
 
-**Final 11 tab**
-- Searchable, checkbox-driven player picker covering the full player pool (60+ players)
-- Each selected player shows role, batting/bowling style, and key averages inline
-- Custom batting order field so the selected XI can be sequenced
-- A live Team Performance summary bar that recalculates as players are added/removed — e.g. one sample XI returned a team batting average of 39.60, strike rate of 154.54, bowling average of 14.12, and dot-ball % of 41.15%
+```
+Analytics Dashboard/
+  Dashboard pg1.jpg, Dashboard pg2.jpg
+  Dashboard/CWC22 Data Analytics.pbix    open in Power BI Desktop
+  Dashboard/CWC22 Data Analytics.pdf     static export
+  Pre-processing/t20_data_preprocessing.ipynb
+Resources/
+  DAX Measures and Calculations.xlsx
+  Web Scraping using BrightData/
+```
 
-## Key findings
-- The role-based segmentation (rather than one flat leaderboard) made it much easier to compare like-for-like players — a strike-rate leader among finishers isn't the same comparison as among anchors
-- Building the live squad-performance recalculation was the most technically interesting part — it required DAX measures that respond dynamically to which player checkboxes are selected
+## Author
 
-## Files
-- `t20_player_analytics.pbix`
-- Screenshots included in this folder
+Gyan Prakash Patra · [LinkedIn](https://www.linkedin.com/in/gyan-prakash-patra-037671141/) · patra.gyanprakash@gmail.com
